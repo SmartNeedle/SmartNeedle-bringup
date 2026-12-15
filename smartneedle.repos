@@ -4,19 +4,19 @@
 repositories:
   src/FBGS-ROS2-pipeline:
     type: git
-    url: https://github.com/franklinwk/FBGS-ROS2-pipeline.git
+    url: https://github.com/SmartNeedle/FBGS-ROS2-pipeline.git
     version: main
   src/ros2_smart_template_cpp:
     type: git
-    url: https://github.com/franklinwk/ros2_smart_template_cpp.git
+    url: https://github.com/SmartNeedle/ros2_smart_template_cpp.git
     version: main
   src/ros2_trajcontrol_cpp:
     type: git
-    url: https://github.com/franklinwk/ros2_trajcontrol_cpp.git
+    url: https://github.com/SmartNeedle/ros2_trajcontrol_cpp.git
     version: main
   slicer/SmartNeedleROS2-3DSlicer:
     type: git
-    url: https://github.com/franklinwk/SmartNeedleROS2-3DSlicer.git
+    url: https://github.com/SmartNeedle/SmartNeedleROS2-3DSlicer.git
     version: master
   slicer/ZFrameRegistration-ProstateTemplateBiopsy:
     type: git

@@ -5,10 +5,10 @@ needle (FBGS), needle trajectory control and the 3D Slicer modules.
 
 | Repository | What it is | Built with |
 |---|---|---|
-| [FBGS-ROS2-pipeline](https://github.com/franklinwk/FBGS-ROS2-pipeline) | Needle shape from the FBG interrogator | colcon |
-| [ros2_smart_template_cpp](https://github.com/franklinwk/ros2_smart_template_cpp) | SmartTemplate robot | colcon |
-| [ros2_trajcontrol_cpp](https://github.com/franklinwk/ros2_trajcontrol_cpp) | Needle insertion with corrections from the needle tip | colcon |
-| [SmartNeedleROS2-3DSlicer](https://github.com/franklinwk/SmartNeedleROS2-3DSlicer) | 3D Slicer module: robot, registration, needle, trajectory | none (Python) |
+| [FBGS-ROS2-pipeline](https://github.com/SmartNeedle/FBGS-ROS2-pipeline) | Needle shape from the FBG interrogator | colcon |
+| [ros2_smart_template_cpp](https://github.com/SmartNeedle/ros2_smart_template_cpp) | SmartTemplate robot | colcon |
+| [ros2_trajcontrol_cpp](https://github.com/SmartNeedle/ros2_trajcontrol_cpp) | Needle insertion with corrections from the needle tip | colcon |
+| [SmartNeedleROS2-3DSlicer](https://github.com/SmartNeedle/SmartNeedleROS2-3DSlicer) | 3D Slicer module: robot, registration, needle, trajectory | none (Python) |
 | [ZFrameRegistration-ProstateTemplateBiopsy](https://github.com/SmartNeedle/ZFrameRegistration-ProstateTemplateBiopsy) | Z-frame registration, used by the Slicer module | none (Python) |
 
 The repositories and their branches are listed in [smartneedle.repos](smartneedle.repos).
