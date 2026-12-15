@@ -33,6 +33,7 @@ MOCK_TOOLS_DIR = "src/FBGS-ROS2-pipeline/ros2_fbg_shape_pipeline_cpp/tools"  # i
 NEEDLE_TYPES = ["smartneedle", "default", "stylet", "biopsygun"]
 ZFRAME_CONFIGS = ["new", "default", "test", "old"]
 RECONSTRUCTION_MODES = ["spatial", "legacy"]
+INITIAL_JACOBIANS = ["default", "straight"]  # trajcontrol_cpp config/jacobian_<name>.csv
 MOCK_REACTIVE = "Reactive: bends as it is inserted"   # mock_fbg_stream_server_reactive.py
 MOCK_PATTERN = "Repeating pattern"                    # mock_fbg_stream_server.py
 
@@ -265,8 +266,16 @@ class LauncherWindow(QtWidgets.QMainWindow):
     # ------------------------------------------------------------------ Trajectory control
     self.insertionStepBox = self.doubleSpinBox("trajcontrol/insertion_step", 5.0, 0.5, 50.0, 0.5, " mm",
                                                "Length of each insertion step")
+    self.initialJacobianBox = self.comboBox(INITIAL_JACOBIANS, "trajcontrol/initial_jacobian")
+    self.initialJacobianBox.setToolTip("The MPC's model of how the tip moves at the first step (the estimator then "
+                                       "updates it at each step). default: recorded in a phantom with a needle that "
+                                       "drifted about 0.09 mm per mm inserted, so the first steps correct for that "
+                                       "drift. straight: inserting only moves the tip deeper (the simulated needle "
+                                       "with no bending, or a needle whose drift is unknown).")
     self.addComponent(controlsLayout, "trajcontrol", "Trajectory Control",
-                      [("Insertion Step:", self.insertionStepBox)], "trajcontrol_cpp trajcontrol.launch.py")
+                      [("Insertion Step:", self.insertionStepBox), ("Initial Jacobian:", self.initialJacobianBox)],
+                      "trajcontrol_cpp trajcontrol.launch.py: loads the trajcontrol controller into the robot's "
+                      "controller manager (start the robot first). Slicer switches it in for the insertion.")
 
     # ------------------------------------------------------------------ Settings and build
     settingsBox = QtWidgets.QGroupBox("Settings")
@@ -501,7 +510,8 @@ class LauncherWindow(QtWidgets.QMainWindow):
               f"reconstruction_mode:={q(self.reconstructionBox.currentText())}")
     if name == "trajcontrol":
       return (f"{source} && exec ros2 launch trajcontrol_cpp trajcontrol.launch.py "
-              f"insertion_step:={self.insertionStepBox.value():.2f}")  # with a decimal point: a float parameter
+              f"insertion_step:={self.insertionStepBox.value():.2f} "
+              f"initial_jacobian:={self.initialJacobianBox.currentText()}")  # with a decimal point: a float parameter
     raise ValueError(f"Unknown part {name}")
 
   def environment(self):
