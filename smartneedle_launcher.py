@@ -30,7 +30,7 @@ SETUP_FILE = "smartneedle_setup.bash"  # written by build.sh in the workspace
 MOCK_TOOLS_DIR = "src/FBGS-ROS2-pipeline/ros2_fbg_shape_pipeline_cpp/tools"  # in the workspace
 
 # Robot options (smart_template_description): first = default
-NEEDLE_TYPES = ["smartneedle", "default", "stylet", "biopsygun"]
+NEEDLE_TYPES = ["smartneedle", "stylet"]
 ZFRAME_CONFIGS = ["new", "default", "test", "old"]
 RECONSTRUCTION_MODES = ["spatial", "legacy"]
 INITIAL_JACOBIANS = ["default", "straight"]  # trajcontrol_cpp config/jacobian_<name>.csv
